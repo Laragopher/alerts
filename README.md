@@ -218,7 +218,7 @@ Dropped:
 * The `AlertChannel` type and "already set in the bag" errors (a message is a value, not an instance), and the custom message argument of the test builder's `exists()`, `missing()`, `unique()` and `count()`.
 * PHP-serialized sessions: the session holds JSON, so alerts stored by the PHP package are not read.
 
-Fixed bugs (PR: not opened):
+Fixed bugs (upstream PRs: [bag persistence #47](https://github.com/Laragear/Alerts/pull/47), [tags #48](https://github.com/Laragear/Alerts/pull/48), [alert:create #49](https://github.com/Laragear/Alerts/pull/49), [channel message #50](https://github.com/Laragear/Alerts/pull/50), [container filter #51](https://github.com/Laragear/Alerts/pull/51), [README #52](https://github.com/Laragear/Alerts/pull/52)):
 
 * The bag's `persisted` map became stale after `flush()`, so a later `abandon()` could remove an unrelated alert. The persistence key is now a field of the alert.
 * Calling `persistAs()` twice with the same key deleted the alert, and re-keying left the old key mapped. Both keep the alert.
