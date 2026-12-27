@@ -1,6 +1,7 @@
 package alerts_test
 
 import (
+	"context"
 	"errors"
 	"testing"
 
@@ -15,7 +16,7 @@ type notice struct {
 	kind string
 }
 
-func (n notice) Messages(any) (notification.Messages, error) {
+func (n notice) Messages(context.Context, any) (notification.Messages, error) {
 	return notification.Messages{Channels: []any{alerts.Message{Kind: n.kind, Attrs: map[string]any{"text": "notified"}}}}, nil
 }
 
