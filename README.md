@@ -26,7 +26,7 @@ Your support allows me to keep this package free, up-to-date and maintainable. A
 ## Requirements
 
 * Go 1.27 or later
-* Laravel Go (`go.laravel.com`) v0.3.0
+* Laravel Go (`go.laravel.com`) v0.7.0
 
 ## Installation
 
@@ -112,7 +112,7 @@ Pushing a second alert with the same key replaces the first one, in the same req
 Return an `alerts.Message` from a notification, and any recipient value receives it as an alert in the current request. The notification must be sent with the request as its context:
 
 ```go
-func (n Saved) Messages(any) (notification.Messages, error) {
+func (n Saved) Messages(context.Context, any) (notification.Messages, error) {
 	return notification.Messages{Channels: []any{alerts.Message{Kind: "success", Attrs: map[string]any{"text": "Saved."}}}}, nil
 }
 
